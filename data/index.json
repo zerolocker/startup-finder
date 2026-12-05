@@ -3,33 +3,33 @@
     "date": "2026-12-04",
     "windowDays": 1,
     "companies": 66,
-    "assessed": 0,
-    "costUsd": 0,
-    "generatedAt": "2026-12-05T14:14:13.280Z"
+    "assessed": 66,
+    "costUsd": 7.4521906000000016,
+    "generatedAt": "2026-12-05T18:12:17.255Z"
   },
   {
     "date": "2026-12-03",
     "windowDays": 1,
     "companies": 69,
-    "assessed": 0,
-    "costUsd": 0,
-    "generatedAt": "2026-12-04T14:13:53.228Z"
+    "assessed": 69,
+    "costUsd": 13.770462899999998,
+    "generatedAt": "2026-12-05T18:18:01.488Z"
   },
   {
     "date": "2026-12-02",
     "windowDays": 1,
     "companies": 66,
-    "assessed": 0,
-    "costUsd": 0,
-    "generatedAt": "2026-12-03T14:13:55.186Z"
+    "assessed": 66,
+    "costUsd": 19.873982399999996,
+    "generatedAt": "2026-12-05T18:23:38.947Z"
   },
   {
     "date": "2026-12-01",
     "windowDays": 1,
     "companies": 88,
-    "assessed": 0,
-    "costUsd": 0,
-    "generatedAt": "2026-12-02T14:13:55.689Z"
+    "assessed": 67,
+    "costUsd": 25.895144900000005,
+    "generatedAt": "2026-12-05T18:29:13.494Z"
   },
   {
     "date": "2026-11-30",
