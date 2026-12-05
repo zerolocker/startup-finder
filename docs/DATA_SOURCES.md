@@ -130,6 +130,19 @@ skipped — one dead publisher must not fail a run.
 **FinSMEs** (`finsmes.com/feed`) returns 403 to both scripted and browser user
 agents and is therefore not included, despite being a good funding-only source.
 
+### A feed is a window on now, so it is cut to the issue's day
+
+A story sits in a feed for days or weeks, and a feed carries no notion of the day
+an issue covers. `ingestNews({ endDate })` therefore drops items published after
+that day, the same way the EDGAR window is anchored to it
+([ARCHITECTURE.md](ARCHITECTURE.md) invariant 6).
+
+Measured on the 94 issues written before this: 409 of 1,533 news-sourced company
+rows were published *after* the day their issue covers — a catch-up run writing
+today's headlines into last week's issue. Nothing is lost by holding one back; the
+run that covers its own day picks it up. Repeats across days are a separate matter
+and are handled by `src/pipeline/dedupe.ts`.
+
 ### Headline extraction, and its failure modes
 
 `extractHeadlineFacts()` pulls company, amount, and round from a headline with

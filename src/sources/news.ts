@@ -372,11 +372,33 @@ export function cleanCompanyName(raw: string): string | null {
 
 export interface NewsIngestResult {
   items: NewsItem[];
-  stats: { fetched: number; funding: number; perFeed: Record<string, number>; failed: string[] };
+  stats: { fetched: number; funding: number; perFeed: Record<string, number>; failed: string[]; afterEnd: number };
+}
+
+export interface NewsIngestOptions {
+  /**
+   * The day the issue covers, YYYY-MM-DD. Items published after it are left for
+   * the issue that does cover them.
+   *
+   * A feed is a window on *now*, not on a date, so without this a catch-up run
+   * wrote today's headlines into last week's issues — 409 of the 1,533
+   * news-sourced rows on disk when this was added were published after the day
+   * their issue covers. Nothing is lost by holding one back: the next run covers
+   * its day.
+   */
+  endDate?: string;
+  feeds?: readonly Feed[];
+}
+
+/** The items an issue for `endDate` may use: published on or before that day. */
+export function withinWindow(items: readonly NewsItem[], endDate?: string): NewsItem[] {
+  if (!endDate) return [...items];
+  return items.filter((item) => item.publishedAt.slice(0, 10) <= endDate);
 }
 
 /** Fetch every feed and return the items that look like funding news. */
-export async function ingestNews(feeds: readonly Feed[] = FEEDS): Promise<NewsIngestResult> {
+export async function ingestNews(options: NewsIngestOptions = {}): Promise<NewsIngestResult> {
+  const { endDate, feeds = FEEDS } = options;
   const perFeed: Record<string, number> = {};
   const failed: string[] = [];
   let fetched = 0;
@@ -403,7 +425,20 @@ export async function ingestNews(feeds: readonly Feed[] = FEEDS): Promise<NewsIn
   const byId = new Map<string, NewsItem>();
   for (const item of items) byId.set(item.id, item);
   const unique = [...byId.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const inWindow = withinWindow(unique, endDate);
 
-  log.info(`News: ${unique.length} funding items from ${feeds.length - failed.length} feeds`);
-  return { items: unique, stats: { fetched, funding: unique.length, perFeed, failed } };
+  log.info(
+    `News: ${inWindow.length} funding items from ${feeds.length - failed.length} feeds` +
+      (unique.length !== inWindow.length ? ` (${unique.length - inWindow.length} published after ${endDate})` : ''),
+  );
+  return {
+    items: inWindow,
+    stats: {
+      fetched,
+      funding: inWindow.length,
+      perFeed,
+      failed,
+      afterEnd: unique.length - inWindow.length,
+    },
+  };
 }

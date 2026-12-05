@@ -28,6 +28,12 @@ export const RUNS_DIR = join(DATA_DIR, 'runs');
 export const runShardPath = (date: string): string => join(RUNS_DIR, `${date}.jsonl`);
 /** The list of runs, newest first. Drives the dashboard's issue picker. */
 export const INDEX_PATH = join(DATA_DIR, 'index.json');
+/**
+ * The reader's grades, one per company per issue. Written by the dashboard
+ * through a pull request, never by the pipeline — which only reads it, to know
+ * what it must not remove from an issue.
+ */
+export const LABELS_PATH = join(DATA_DIR, 'labels.jsonl');
 
 /**
  * The dashboard. At the repo root so its relative fetches of `data/` resolve

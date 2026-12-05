@@ -20,7 +20,7 @@ cumulative store.
 
 | stage | cost | in | out |
 |---|---|---|---|
-| ingest | free | 220-290 filings, 7 RSS feeds | 60-70 companies |
+| ingest | free | 220-290 filings, 7 RSS feeds | 60-70 companies, none seen before |
 | merge | free | filings + news items | one record per company |
 | research | ~$0.25-0.30/company | every company | fit score + dossier |
 | media | free | researched homepages | image, logo, video per company |
@@ -66,8 +66,9 @@ everything ever seen.
 ## Invariants
 
 1. **Nothing is dropped after ingest.** Every company a run finds is researched,
-   scored, and rendered. The dashboard has no top-N cut. The ingest filter is the
-   only thing that removes a company, and it runs before anything else.
+   scored, and rendered. The dashboard has no top-N cut. Two gates remove a
+   company, both at ingest, before anything else: the fund filter, and the
+   cross-issue dedupe below.
 2. **A null `assessment` means research did not complete** — never that the
    company was filtered out. It sorts to the bottom of the dashboard but stays
    visible, and the next run retries it.
@@ -98,7 +99,9 @@ everything ever seen.
    `api.github.com`. No inline handlers, and every model-written link passes
    `safeUrl()`, which admits http(s) only.
 6. **A shard's date is the day it covers.** The filing window is anchored to
-   that date, never to the clock. Catching up is a loop over outstanding days,
+   that date, never to the clock, and so is the news window: an RSS feed is a
+   window on *now*, so items published after the covered day are left to the
+   issue that covers them. Catching up is a loop over outstanding days,
    one shard each — not a widened window; an earlier design derived the width
    from the newest filing on disk and was replaced by the loop when runs became
    per-day. Both halves have to agree: while the window still anchored to the
@@ -114,6 +117,22 @@ everything ever seen.
    nothing, so a company never judged is absent from `data/labels.jsonl`, never
    a 0. Filling those in would teach any eval that whatever the ranker buried
    deserved burying.
+10. **One company, one issue.** A company an earlier issue already researched does
+   not come back. A second filing, an amendment, or a headline that lingers in a
+   feed used to produce a fresh copy every day: 1,086 of the first 3,809
+   assessments — 28.5% — re-researched a company an earlier issue already had,
+   and asked the reader to grade it again.
+
+   `src/pipeline/dedupe.ts` reads the shards for this, so there is no cumulative
+   store to keep in step. Only rows carrying an *assessment* count as seen: a
+   company that merely appeared cost nothing and taught the reader nothing, and
+   suppressing it would strand it for good when a rate limit abandoned the issue
+   it appeared in. Two rows are never removed — one this issue has already paid
+   to research, and one the reader has already graded, whose grade would
+   otherwise be orphaned.
+
+   It runs again before research, not only at ingest, because a shard can predate
+   this stage and because a catch-up run assesses the newest day first.
 
 ## Grades: from a phone to `data/labels.jsonl`
 
@@ -136,6 +155,13 @@ branch from `main` and replays the queue.
 
 Without a token, grades stay in the browser and export as `labels.json` for the
 `review-startups` skill, as before.
+
+Because every grade carries its issue, the page knows what the reader has already
+judged elsewhere, and **hide ones I rated before** (on by default) keeps those out
+of the deck. Invariant 10 stops new repeats; this is what spares the reader the
+ones already written into the 94 back issues, which cannot be rewritten — 13 of
+the 41 grades on disk were given to a *later* copy of a company, so deleting the
+earlier-is-canonical duplicates would have orphaned a third of the ground truth.
 
 ## The ingest filter
 
@@ -175,6 +201,9 @@ and holding companies that get through, and the dashboard hides those by default
   record is visible and harmless; a wrong merge silently fabricates one company
   out of two and looks completely normal. If duplicates become annoying, the fix
   is a curated alias map in `config/`, not a fuzzy threshold.
+
+  That is about two *spellings* inside one issue. The same company reappearing in
+  issue after issue is a different problem with a different answer — invariant 10.
 - **JSONL on disk, no database.** The data is small, and git gives history, diffs
   and durability for free.
 - **The Claude Code CLI, not the API.** There is no `ANTHROPIC_API_KEY` here;
