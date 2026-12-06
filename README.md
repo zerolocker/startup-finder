@@ -58,6 +58,11 @@ flowchart TD
 
 - **ingest** — pulls one day of Form D filings and funding headlines. A filter
   drops funds, SPVs and real-estate vehicles, which are most of what gets filed.
+  It also drops anything an earlier issue already researched, so **you are asked
+  to rate a company once**. A filing can be amended, and a headline can sit in a
+  feed for a week; before this, 28% of everything the app ever researched was a
+  company it had already researched on an earlier day. The back issues were
+  rewritten once to match — 1,321 repeats removed, no grade lost.
 - **merge** — one record per company, joining a filing and a headline when the
   names match exactly.
 - **research** — the only LLM stage, and the whole point. It searches the web for
@@ -135,6 +140,11 @@ moves on; **Everything research found** opens the full dossier, which counts as
 *opened*. Swiping past records nothing — it cannot tell reading from skimming — so
 a company you skip stays ungraded rather than rejected. **List** switches to a
 searchable, filterable list of the same issue.
+
+No issue asks you about a company twice — every back issue was rewritten to hold
+each company once, keeping whichever copy you had already graded. Eleven older
+issues turned out to be nothing but repeats and are no longer offered in the
+issue picker.
 
 Those grades are the only ground truth the app has: the model can tell you what a
 company does, but not whether its taste matches yours.
@@ -216,7 +226,8 @@ docs/                   how it works, and where the data comes from
   one miss was an operating company structured as an LP, which is now handled.
 - **US-centric.** Form D is a US filing; non-US startups appear only via press.
 - **Name matching is exact-only** by design, so one company can appear twice under
-  different spellings. A wrong merge is far worse than a duplicate.
+  different spellings. A wrong merge is far worse than a duplicate. (The same
+  company turning up on day after day is a different thing, and fixed: see below.)
 - **Research can be wrong.** It is a model reading the web. Anything not backed by
   a link in the dashboard should be verified before you act on it. The model is
   asked to say "Unknown" rather than guess, and to flag entities that turn out not

@@ -91,6 +91,7 @@ ${web('style.css')}</style>
       </select></label>
       <label><input type="checkbox" id="hiringOnly"> hiring only</label>
       <label><input type="checkbox" id="operatingOnly" checked> real companies only</label>
+      <label><input type="checkbox" id="hideRated" checked> hide ones I rated before</label>
       <span class="count" id="count"></span>
       <span id="graded"></span>
     </div>

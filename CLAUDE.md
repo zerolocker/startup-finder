@@ -102,8 +102,16 @@ Start with `git checkout -b <type>/<short-description>`, then
 
 This is enforced: a `PreToolUse` hook (`.claude/hooks/guard-main-branch.sh`, wired
 in `.claude/settings.json`) refuses `git commit` and `git push` while `HEAD` is on
-`main`. For a deliberate exception, prefix with `SF_ALLOW_MAIN_COMMIT=1` and say
-why.
+`main`. It reads the branch of the session's own working directory, so a worktree
+on a branch is not mistaken for the project root on `main`. For a deliberate
+exception, prefix the command with `SF_ALLOW_MAIN_COMMIT=1` and say why — it is
+honoured only in a position where a shell variable assignment can sit, not when
+the token merely appears in a commit message.
+
+**Working in a worktree:** the hook runs from the *project root's* copy, because
+that is what `CLAUDE_PROJECT_DIR` points at. An edit to the script inside a
+worktree therefore does nothing until it reaches `main`, and a root still on an
+older copy will refuse your commits — use the opt-out and say why.
 
 **4. Tune config before code.**
 If results look wrong, the fix is almost always `config/profile.yaml`, then the
@@ -111,9 +119,11 @@ rubric in `src/pipeline/research.ts`. Code is the last resort. Adding a data sou
 rarely fixes a taste problem.
 
 **5. Don't gate.** Every company a run finds gets researched and scored, and every
-one is rendered. The ingest filter is the only thing allowed to drop a company. If
-you are about to add a stage that keeps "the top N", that is the design this app
-was rewritten to get rid of — see the note in ARCHITECTURE.md on why.
+one is rendered. Exactly two things may drop a company, both at ingest: the fund
+filter, and the cross-issue dedupe (`src/pipeline/dedupe.ts` — a company an earlier
+issue already researched does not come back; it was 27.8% of every assessment ever
+made). If you are about to add a stage that keeps "the top N", that is the design
+this app was rewritten to get rid of — see the note in ARCHITECTURE.md on why.
 
 **6. `null` means unknown, never `0`.**
 Form D's `totalOfferingAmount` can literally be `"Indefinite"`. A `0` would rank a

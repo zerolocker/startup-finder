@@ -28,6 +28,7 @@ import { readAll, writeAll } from './store/jsonl.ts';
 import { ingestEdgar } from './sources/edgar.ts';
 import { ingestNews } from './sources/news.ts';
 import { mergeSources } from './pipeline/merge.ts';
+import { assessedInOtherIssues, dropAlreadySeen, gradedInIssue } from './pipeline/dedupe.ts';
 import { buildResearchPrompt, fitOf, researchCompanies } from './pipeline/research.ts';
 import { enrichMedia } from './pipeline/media.ts';
 import { renderDashboard } from './report/html.ts';
@@ -120,9 +121,9 @@ async function writeShard(date: string, companies: readonly RunCompany[]): Promi
 
 /** Fetch a day and write its shard, with every company still unassessed. */
 async function stageIngest(days: number, date: string): Promise<RunCompany[]> {
-  // `date` anchors the filing window: a shard is one day, and a catch-up run
-  // covers several, so without it every covered day gets yesterday's filings.
-  const [edgar, news] = await Promise.all([ingestEdgar({ days, endDate: date }), ingestNews()]);
+  // `date` anchors both windows: a shard is one day, and a catch-up run covers
+  // several, so without it every covered day gets today's filings and headlines.
+  const [edgar, news] = await Promise.all([ingestEdgar({ days, endDate: date }), ingestNews({ endDate: date })]);
   log.info(`Filings kept: ${edgar.filings.length}. Dropped: ${JSON.stringify(edgar.stats.dropped)}`);
 
   const { companies, stats } = mergeSources(edgar.filings, news.items);
@@ -136,8 +137,30 @@ async function stageIngest(days: number, date: string): Promise<RunCompany[]> {
     return { ...c, assessment: prior?.assessment ?? null, researchedAt: prior?.researchedAt ?? null };
   });
 
-  await writeShard(date, shard);
-  return shard;
+  const kept = await pruneAlreadySeen(date, shard);
+  await writeShard(date, kept);
+  return kept;
+}
+
+/**
+ * Remove the companies an earlier issue already researched. One company, one
+ * issue — see src/pipeline/dedupe.ts for the measurement behind it.
+ *
+ * Runs on a freshly built shard and again before research, because a shard can
+ * predate this stage and because a catch-up run assesses the newest day first:
+ * by the time the day below it is researched, the day above has already claimed
+ * whatever the two share.
+ */
+async function pruneAlreadySeen(date: string, shard: readonly RunCompany[]): Promise<RunCompany[]> {
+  const [seen, graded] = await Promise.all([assessedInOtherIssues(date), gradedInIssue(date)]);
+  const { kept, dropped } = dropAlreadySeen(shard, seen, (c) => !!c.assessment || graded.has(c.id));
+  if (dropped.length > 0) {
+    log.info(
+      `Skipped ${dropped.length} already researched in an earlier issue ` +
+        `(e.g. ${dropped.slice(0, 3).map((d) => `${d.id} → ${d.seenIn}`).join(', ')})`,
+    );
+  }
+  return kept;
 }
 
 /**
@@ -163,11 +186,14 @@ async function stageResearch(
   model: 'haiku' | 'sonnet' | 'opus',
   refresh = false,
 ): Promise<{ companies: RunCompany[]; planLimited: boolean; authExpired: boolean }> {
-  const shard = await readShard(date);
-  if (shard.length === 0) {
+  const onDisk = await readShard(date);
+  if (onDisk.length === 0) {
     log.warn(`No shard for ${date} — run \`pnpm sf ingest\` first.`);
     return { companies: [], planLimited: false, authExpired: false };
   }
+  // Before any LLM call, so a repeat never costs plan usage.
+  const shard = await pruneAlreadySeen(date, onDisk);
+  if (shard.length !== onDisk.length) await writeShard(date, shard);
 
   // --refresh re-scores companies that already have an assessment, which is the
   // only way to see the effect of an edited profile.yaml on a finished issue.

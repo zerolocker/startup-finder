@@ -41,6 +41,10 @@ let RUN_ID = 'unknown';
 let ROWS = [];
 /** ROWS after the filters: what the deck and the list both show, in order. */
 let VIEW = [];
+/** companyId -> an earlier issue that already has the reader's verdict on it. */
+let RATED = new Map();
+/** How many of ROWS the "already rated" filter is hiding right now. */
+let HIDDEN_RATED = 0;
 let MODE = store.get(MODE_KEY, null) || 'deck';
 /** Deck position: 0 is the cover, VIEW.length + 1 the closing slide. */
 let SLIDE = 0;
@@ -403,6 +407,9 @@ async function loadRemoteLabels() {
       Sync.note = err.message;
     }
   }
+  // Grades from the repo can name a company this issue repeats, so the view is
+  // rebuilt before the buttons are brought back in line with it.
+  if (ENTRY) applyFilters();
   for (const r of VIEW) paint(r.id);
   updateCounts();
   renderSync();
@@ -502,6 +509,9 @@ function factsHtml(r) {
   const chips = facts.map((f) => '<span class="chip">' + esc(f) + '</span>');
   if (r.hiring > 0) chips.push('<span class="chip hiring">' + r.hiring + ' open role' + (r.hiring > 1 ? 's' : '') + '</span>');
   if (r.confidence) chips.push('<span class="chip">' + esc(r.confidence) + ' confidence</span>');
+  // Shown when the "already rated" filter is off, so a repeat is recognisable
+  // as one rather than looking like a company the reader has never judged.
+  if (RATED.has(r.id)) chips.push('<span class="chip">rated in the ' + esc(shortDate(RATED.get(r.id))) + ' issue</span>');
   // Rare, and it means ignore everything above it, so it is worth the colour.
   if (!r.operating) chips.push('<span class="chip warn">not an operating company</span>');
   return '<div class="chips">' + chips.join('') + '</div>';
@@ -579,8 +589,12 @@ function hbars(items) {
 function coverHtml() {
   const s = issueStats(VIEW);
   const tile = (value, label) => '<div class="kpi"><div class="v">' + value + '</div><div class="l">' + label + '</div></div>';
+  const why = [
+    HIDDEN_RATED ? HIDDEN_RATED + ' you already rated in an earlier issue' : '',
+    VIEW.length + HIDDEN_RATED < ROWS.length ? 'whatever the list view’s filters exclude' : '',
+  ].filter(Boolean).join(' and ');
   const filtered = VIEW.length < ROWS.length
-    ? '<p class="note">Showing ' + VIEW.length + ' of ' + ROWS.length + ' — filters are on in the list view.</p>' : '';
+    ? '<p class="note">Showing ' + VIEW.length + ' of ' + ROWS.length + ' — hiding ' + why + '.</p>' : '';
   const best = s.best.map((r) =>
     '<button class="pick" type="button" data-jump="' + esc(r.id) + '">' + logoHtml(r, 'sm') +
     '<span class="pick-name">' + esc(r.name) + '<small>' + esc(r.oneLiner) + '</small></span>' +
@@ -751,9 +765,16 @@ function applyFilters() {
   const min = Number($('minScore').value);
   const hiringOnly = $('hiringOnly').checked;
   const operatingOnly = $('operatingOnly').checked;
+  const hideRated = $('hideRated').checked;
   const keep = currentRow()?.id;
 
+  // Recomputed here because grades arrive after the first paint, from the repo
+  // and from whatever a previous sitting left queued on this device.
+  RATED = ratedElsewhere(LABELS, RUN_ID);
+  HIDDEN_RATED = hideRated ? ROWS.filter((r) => RATED.has(r.id)).length : 0;
+
   VIEW = ROWS.filter((r) => {
+    if (hideRated && RATED.has(r.id)) return false;
     if (operatingOnly && !r.operating) return false;
     // An unassessed company has no score, not a score of -1. "any" has to mean
     // any, or research failures vanish from the one view meant to show them.
@@ -763,7 +784,8 @@ function applyFilters() {
     return (r.name + ' ' + r.what + ' ' + r.summary + ' ' + r.roles.join(' ') + ' ' + r.location)
       .toLowerCase().includes(q);
   });
-  $('count').textContent = VIEW.length + ' of ' + ROWS.length;
+  $('count').textContent = VIEW.length + ' of ' + ROWS.length +
+    (HIDDEN_RATED ? ' · ' + HIDDEN_RATED + ' already rated' : '');
   // Stay on the same company across a filter change when it survives it.
   const at = keep ? VIEW.findIndex((r) => r.id === keep) : -1;
   SLIDE = at >= 0 ? at + 1 : SLIDE && Math.min(SLIDE, VIEW.length + 1);
@@ -906,7 +928,7 @@ async function loadRun(entry) {
 }
 
 function wire() {
-  ['q', 'minScore', 'hiringOnly', 'operatingOnly'].forEach((id) =>
+  ['q', 'minScore', 'hiringOnly', 'operatingOnly', 'hideRated'].forEach((id) =>
     $(id).addEventListener(id === 'q' ? 'input' : 'change', applyFilters));
 
   $('run').addEventListener('change', () => {
@@ -1004,6 +1026,11 @@ async function main() {
     $('sub').textContent = 'No runs yet. Run: pnpm sf run';
     return;
   }
+  // A company belongs to one issue, so an issue whose every company was already
+  // covered earlier is now empty. There is nothing to read in it, so it is not
+  // offered — it stays in data/index.json, which is the record of what was spent.
+  const readable = INDEX.filter((e) => e.companies > 0);
+  if (readable.length) INDEX = readable;
 
   const wanted = new URLSearchParams(location.search).get('run');
   const entry = INDEX.find((e) => e.date === wanted) ?? INDEX[0];

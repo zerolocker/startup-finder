@@ -10,6 +10,7 @@ import {
   mergeLabelFile,
   parseLabels,
   pickHomepage,
+  ratedElsewhere,
   repoFromLocation,
   safeUrl,
   stateFromGrade,
@@ -128,6 +129,37 @@ describe('grades', () => {
 
   it('round-trips a grade through the file', () => {
     for (const g of [0, 1, 2]) expect(gradeOf(stateFromGrade(g))).toBe(g);
+  });
+});
+
+describe('ratedElsewhere', () => {
+  const label = (
+    runId: string,
+    companyId: string,
+    state: { saved?: boolean; passed?: boolean; opened?: boolean } = { saved: true },
+  ) => ({ runId, companyId, ...state });
+
+  it('names the earliest other issue that graded a company', () => {
+    const labels = {
+      '2026-09-01/acme': label('2026-09-01', 'acme'),
+      '2026-08-11/acme': label('2026-08-11', 'acme'),
+    };
+    expect(ratedElsewhere(labels, '2026-09-20')).toEqual(new Map([['acme', '2026-08-11']]));
+  });
+
+  // Otherwise the card would vanish under the hand that just graded it.
+  it('ignores a grade given in the issue being read', () => {
+    expect(ratedElsewhere({ '2026-08-11/acme': label('2026-08-11', 'acme') }, '2026-08-11')).toEqual(new Map());
+  });
+
+  it('ignores an entry carrying no verdict', () => {
+    const labels = { '2026-08-11/acme': label('2026-08-11', 'acme', { saved: false, passed: false, opened: false }) };
+    expect(ratedElsewhere(labels, '2026-09-20')).toEqual(new Map());
+  });
+
+  it('counts an opened company — reading it is a verdict the deck should not re-ask', () => {
+    const labels = { '2026-08-11/acme': label('2026-08-11', 'acme', { opened: true }) };
+    expect(ratedElsewhere(labels, '2026-09-20')).toEqual(new Map([['acme', '2026-08-11']]));
   });
 });
 
