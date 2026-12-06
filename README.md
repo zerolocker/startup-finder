@@ -61,7 +61,8 @@ flowchart TD
   It also drops anything an earlier issue already researched, so **you are asked
   to rate a company once**. A filing can be amended, and a headline can sit in a
   feed for a week; before this, 28% of everything the app ever researched was a
-  company it had already researched on an earlier day.
+  company it had already researched on an earlier day. The back issues were
+  rewritten once to match — 1,321 repeats removed, no grade lost.
 - **merge** — one record per company, joining a filing and a headline when the
   names match exactly.
 - **research** — the only LLM stage, and the whole point. It searches the web for
@@ -140,10 +141,10 @@ moves on; **Everything research found** opens the full dossier, which counts as
 a company you skip stays ungraded rather than rejected. **List** switches to a
 searchable, filterable list of the same issue.
 
-Anything you graded in an earlier issue is left out, so no issue asks you twice.
-Back issues written before that was fixed still hold the repeats, so the list
-view's **hide ones I rated before** can be switched off to see them; each is
-marked with the issue you rated it in.
+No issue asks you about a company twice — every back issue was rewritten to hold
+each company once, keeping whichever copy you had already graded. Eleven older
+issues turned out to be nothing but repeats and are no longer offered in the
+issue picker.
 
 Those grades are the only ground truth the app has: the model can tell you what a
 company does, but not whether its taste matches yours.

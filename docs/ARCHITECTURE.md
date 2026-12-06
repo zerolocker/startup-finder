@@ -134,6 +134,19 @@ everything ever seen.
    It runs again before research, not only at ingest, because a shard can predate
    this stage and because a catch-up run assesses the newest day first.
 
+   The 94 issues written before this were rewritten once to match, collapsing
+   1,321 repeats (1,086 of them assessed) so that 3,395 companies hold 3,395
+   rows. Which copy survived was decided by what would otherwise be lost: the
+   copy the reader **graded**, else the earliest copy carrying an **assessment**,
+   else the earliest copy. Earliest-wins would have orphaned 13 of the 41 grades
+   on disk, which were given to a later copy. `test/archive.test.ts` pins the
+   result: one row per company, a row behind every grade, and index counts that
+   match their shards.
+
+   Eleven issues became empty — every company in them had been covered earlier.
+   They keep their `data/index.json` entry, because the plan usage they spent was
+   really spent, and the dashboard leaves a zero-company issue out of its picker.
+
 ## Grades: from a phone to `data/labels.jsonl`
 
 The dashboard is served by GitHub Pages from `main`, so it is a bookmark on a
@@ -158,10 +171,11 @@ Without a token, grades stay in the browser and export as `labels.json` for the
 
 Because every grade carries its issue, the page knows what the reader has already
 judged elsewhere, and **hide ones I rated before** (on by default) keeps those out
-of the deck. Invariant 10 stops new repeats; this is what spares the reader the
-ones already written into the 94 back issues, which cannot be rewritten — 13 of
-the 41 grades on disk were given to a *later* copy of a company, so deleting the
-earlier-is-canonical duplicates would have orphaned a third of the ground truth.
+of the deck. With the archive deduped it has nothing to hide today, and that is
+the point: it is the backstop for the one repeat ingest cannot see — a card graded
+while still unresearched does not count as researched, so the company may appear
+again, and the reader should still not be asked twice. A repeat it does find is
+chipped with the issue it was rated in.
 
 ## The ingest filter
 

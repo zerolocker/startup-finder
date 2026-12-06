@@ -1026,6 +1026,11 @@ async function main() {
     $('sub').textContent = 'No runs yet. Run: pnpm sf run';
     return;
   }
+  // A company belongs to one issue, so an issue whose every company was already
+  // covered earlier is now empty. There is nothing to read in it, so it is not
+  // offered — it stays in data/index.json, which is the record of what was spent.
+  const readable = INDEX.filter((e) => e.companies > 0);
+  if (readable.length) INDEX = readable;
 
   const wanted = new URLSearchParams(location.search).get('run');
   const entry = INDEX.find((e) => e.date === wanted) ?? INDEX[0];

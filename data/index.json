@@ -2,7 +2,7 @@
   {
     "date": "2026-12-04",
     "windowDays": 1,
-    "companies": 66,
+    "companies": 52,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-12-05T14:14:13.280Z"
@@ -10,7 +10,7 @@
   {
     "date": "2026-12-03",
     "windowDays": 1,
-    "companies": 69,
+    "companies": 58,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-12-04T14:13:53.228Z"
@@ -18,7 +18,7 @@
   {
     "date": "2026-12-02",
     "windowDays": 1,
-    "companies": 66,
+    "companies": 47,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-12-03T14:13:55.186Z"
@@ -26,7 +26,7 @@
   {
     "date": "2026-12-01",
     "windowDays": 1,
-    "companies": 88,
+    "companies": 70,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-12-02T14:13:55.689Z"
@@ -34,7 +34,7 @@
   {
     "date": "2026-11-30",
     "windowDays": 1,
-    "companies": 47,
+    "companies": 43,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-12-01T14:13:31.843Z"
@@ -42,431 +42,431 @@
   {
     "date": "2026-11-11",
     "windowDays": 1,
-    "companies": 18,
-    "assessed": 18,
+    "companies": 10,
+    "assessed": 10,
     "costUsd": 1.3625078999999998,
     "generatedAt": "2026-11-12T14:14:57.486Z"
   },
   {
     "date": "2026-11-10",
     "windowDays": 1,
-    "companies": 77,
-    "assessed": 77,
+    "companies": 60,
+    "assessed": 60,
     "costUsd": 6.8869024,
     "generatedAt": "2026-11-11T14:22:11.850Z"
   },
   {
     "date": "2026-11-09",
     "windowDays": 1,
-    "companies": 58,
-    "assessed": 58,
+    "companies": 50,
+    "assessed": 50,
     "costUsd": 5.766300199999999,
     "generatedAt": "2026-11-10T14:22:35.048Z"
   },
   {
     "date": "2026-11-08",
     "windowDays": 1,
-    "companies": 6,
-    "assessed": 6,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0.1780386,
     "generatedAt": "2026-11-09T14:13:57.149Z"
   },
   {
     "date": "2026-11-07",
     "windowDays": 1,
-    "companies": 6,
-    "assessed": 6,
+    "companies": 1,
+    "assessed": 1,
     "costUsd": 0.1780386,
     "generatedAt": "2026-11-09T14:13:58.804Z"
   },
   {
     "date": "2026-11-06",
     "windowDays": 1,
-    "companies": 88,
-    "assessed": 88,
+    "companies": 76,
+    "assessed": 76,
     "costUsd": 8.382505600000002,
     "generatedAt": "2026-11-09T14:24:33.931Z"
   },
   {
     "date": "2026-11-05",
     "windowDays": 1,
-    "companies": 54,
-    "assessed": 54,
+    "companies": 45,
+    "assessed": 45,
     "costUsd": 5.556864965,
     "generatedAt": "2026-11-06T14:23:17.005Z"
   },
   {
     "date": "2026-11-04",
     "windowDays": 1,
-    "companies": 53,
-    "assessed": 53,
+    "companies": 43,
+    "assessed": 43,
     "costUsd": 4.994166299999998,
     "generatedAt": "2026-11-05T14:21:09.716Z"
   },
   {
     "date": "2026-11-03",
     "windowDays": 1,
-    "companies": 67,
-    "assessed": 67,
+    "companies": 45,
+    "assessed": 45,
     "costUsd": 6.332501299999998,
     "generatedAt": "2026-11-04T14:24:43.029Z"
   },
   {
     "date": "2026-11-02",
     "windowDays": 1,
-    "companies": 70,
-    "assessed": 70,
+    "companies": 59,
+    "assessed": 59,
     "costUsd": 11.212229500000001,
     "generatedAt": "2026-11-04T14:33:27.944Z"
   },
   {
     "date": "2026-11-01",
     "windowDays": 1,
-    "companies": 15,
-    "assessed": 15,
+    "companies": 5,
+    "assessed": 5,
     "costUsd": 0.6676567,
     "generatedAt": "2026-11-02T14:14:29.300Z"
   },
   {
     "date": "2026-10-31",
     "windowDays": 1,
-    "companies": 15,
-    "assessed": 15,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-11-01T14:13:20.111Z"
   },
   {
     "date": "2026-10-30",
     "windowDays": 1,
-    "companies": 58,
-    "assessed": 58,
+    "companies": 41,
+    "assessed": 41,
     "costUsd": 4.4157555,
     "generatedAt": "2026-10-31T13:19:42.907Z"
   },
   {
     "date": "2026-10-29",
     "windowDays": 1,
-    "companies": 49,
-    "assessed": 49,
+    "companies": 35,
+    "assessed": 35,
     "costUsd": 3.8605097000000015,
     "generatedAt": "2026-10-30T13:19:46.388Z"
   },
   {
     "date": "2026-10-28",
     "windowDays": 1,
-    "companies": 62,
-    "assessed": 62,
+    "companies": 54,
+    "assessed": 54,
     "costUsd": 5.6882036,
     "generatedAt": "2026-10-29T13:23:08.421Z"
   },
   {
     "date": "2026-10-27",
     "windowDays": 1,
-    "companies": 62,
-    "assessed": 62,
+    "companies": 47,
+    "assessed": 47,
     "costUsd": 5.3337878,
     "generatedAt": "2026-10-28T13:21:51.063Z"
   },
   {
     "date": "2026-10-26",
     "windowDays": 1,
-    "companies": 52,
-    "assessed": 52,
+    "companies": 43,
+    "assessed": 43,
     "costUsd": 4.5349783,
     "generatedAt": "2026-10-27T13:20:45.637Z"
   },
   {
     "date": "2026-10-25",
     "windowDays": 1,
-    "companies": 16,
-    "assessed": 16,
+    "companies": 5,
+    "assessed": 5,
     "costUsd": 0.44159550000000003,
     "generatedAt": "2026-10-26T13:14:27.401Z"
   },
   {
     "date": "2026-10-24",
     "windowDays": 1,
-    "companies": 16,
-    "assessed": 16,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-10-25T13:13:09.609Z"
   },
   {
     "date": "2026-10-23",
     "windowDays": 1,
-    "companies": 16,
-    "assessed": 16,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 1.840235,
     "generatedAt": "2026-10-24T01:29:53.352Z"
   },
   {
     "date": "2026-10-22",
     "windowDays": 1,
-    "companies": 66,
-    "assessed": 66,
+    "companies": 47,
+    "assessed": 47,
     "costUsd": 6.696218799999999,
     "generatedAt": "2026-10-24T01:35:50.160Z"
   },
   {
     "date": "2026-10-21",
     "windowDays": 1,
-    "companies": 73,
-    "assessed": 73,
+    "companies": 52,
+    "assessed": 52,
     "costUsd": 12.082376399999994,
     "generatedAt": "2026-10-24T01:43:32.892Z"
   },
   {
     "date": "2026-10-20",
     "windowDays": 1,
-    "companies": 49,
-    "assessed": 49,
+    "companies": 32,
+    "assessed": 32,
     "costUsd": 15.164299399999996,
     "generatedAt": "2026-10-24T01:47:48.576Z"
   },
   {
     "date": "2026-10-19",
     "windowDays": 1,
-    "companies": 66,
-    "assessed": 66,
+    "companies": 62,
+    "assessed": 62,
     "costUsd": 19.981130999999998,
     "generatedAt": "2026-10-24T01:54:25.693Z"
   },
   {
     "date": "2026-10-18",
     "windowDays": 1,
-    "companies": 9,
-    "assessed": 9,
+    "companies": 3,
+    "assessed": 3,
     "costUsd": 20.3507534,
     "generatedAt": "2026-10-24T01:55:07.584Z"
   },
   {
     "date": "2026-10-17",
     "windowDays": 1,
-    "companies": 13,
-    "assessed": 13,
+    "companies": 1,
+    "assessed": 1,
     "costUsd": 20.3507534,
     "generatedAt": "2026-10-24T01:55:07.594Z"
   },
   {
     "date": "2026-10-16",
     "windowDays": 1,
-    "companies": 48,
-    "assessed": 4,
+    "companies": 31,
+    "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-10-17T13:14:29.214Z"
   },
   {
     "date": "2026-10-15",
     "windowDays": 1,
-    "companies": 72,
-    "assessed": 72,
+    "companies": 61,
+    "assessed": 61,
     "costUsd": 17.430397600000003,
     "generatedAt": "2026-10-16T13:38:29.303Z"
   },
   {
     "date": "2026-10-14",
     "windowDays": 1,
-    "companies": 77,
-    "assessed": 77,
+    "companies": 70,
+    "assessed": 70,
     "costUsd": 18.6071304,
     "generatedAt": "2026-10-15T13:39:16.009Z"
   },
   {
     "date": "2026-10-13",
     "windowDays": 1,
-    "companies": 96,
-    "assessed": 96,
+    "companies": 80,
+    "assessed": 80,
     "costUsd": 20.566462399999995,
     "generatedAt": "2026-10-14T13:42:14.172Z"
   },
   {
     "date": "2026-10-12",
     "windowDays": 1,
-    "companies": 17,
-    "assessed": 17,
+    "companies": 12,
+    "assessed": 12,
     "costUsd": 3.3716028000000002,
     "generatedAt": "2026-10-13T13:19:13.808Z"
   },
   {
     "date": "2026-10-11",
     "windowDays": 1,
-    "companies": 15,
-    "assessed": 15,
+    "companies": 3,
+    "assessed": 3,
     "costUsd": 0.9985738,
     "generatedAt": "2026-10-12T13:15:03.978Z"
   },
   {
     "date": "2026-10-10",
     "windowDays": 1,
-    "companies": 20,
-    "assessed": 20,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 4.0890998,
     "generatedAt": "2026-10-11T13:20:49.804Z"
   },
   {
     "date": "2026-10-09",
     "windowDays": 1,
-    "companies": 83,
-    "assessed": 61,
+    "companies": 70,
+    "assessed": 51,
     "costUsd": 14.679478599999998,
     "generatedAt": "2026-10-11T13:37:23.438Z"
   },
   {
     "date": "2026-10-06",
     "windowDays": 1,
-    "companies": 67,
-    "assessed": 67,
+    "companies": 41,
+    "assessed": 41,
     "costUsd": 16.5773428,
     "generatedAt": "2026-10-07T13:37:58.946Z"
   },
   {
     "date": "2026-10-05",
     "windowDays": 1,
-    "companies": 59,
-    "assessed": 59,
+    "companies": 52,
+    "assessed": 52,
     "costUsd": 26.6208776,
     "generatedAt": "2026-10-07T13:52:00.978Z"
   },
   {
     "date": "2026-10-04",
     "windowDays": 1,
-    "companies": 11,
-    "assessed": 11,
+    "companies": 4,
+    "assessed": 4,
     "costUsd": 1.3625344,
     "generatedAt": "2026-10-05T13:15:36.117Z"
   },
   {
     "date": "2026-10-03",
     "windowDays": 1,
-    "companies": 16,
-    "assessed": 16,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0.25390999999999997,
     "generatedAt": "2026-10-04T13:14:33.323Z"
   },
   {
     "date": "2026-10-02",
     "windowDays": 1,
-    "companies": 71,
-    "assessed": 71,
+    "companies": 50,
+    "assessed": 50,
     "costUsd": 14.749885,
     "generatedAt": "2026-10-03T13:32:43.096Z"
   },
   {
     "date": "2026-10-01",
     "windowDays": 1,
-    "companies": 67,
-    "assessed": 67,
+    "companies": 51,
+    "assessed": 51,
     "costUsd": 14.5080076,
     "generatedAt": "2026-10-02T13:32:37.492Z"
   },
   {
     "date": "2026-09-30",
     "windowDays": 1,
-    "companies": 59,
-    "assessed": 59,
+    "companies": 37,
+    "assessed": 37,
     "costUsd": 14.6086834,
     "generatedAt": "2026-10-01T13:36:29.303Z"
   },
   {
     "date": "2026-09-29",
     "windowDays": 1,
-    "companies": 69,
-    "assessed": 60,
+    "companies": 63,
+    "assessed": 55,
     "costUsd": 24.25756179999999,
     "generatedAt": "2026-10-01T13:49:44.674Z"
   },
   {
     "date": "2026-09-27",
     "windowDays": 1,
-    "companies": 13,
-    "assessed": 13,
+    "companies": 6,
+    "assessed": 6,
     "costUsd": 1.3672240000000002,
     "generatedAt": "2026-09-28T13:17:27.077Z"
   },
   {
     "date": "2026-09-26",
     "windowDays": 1,
-    "companies": 12,
-    "assessed": 12,
+    "companies": 6,
+    "assessed": 6,
     "costUsd": 0,
     "generatedAt": "2026-09-27T13:13:52.756Z"
   },
   {
     "date": "2026-09-25",
     "windowDays": 1,
-    "companies": 65,
-    "assessed": 65,
+    "companies": 49,
+    "assessed": 49,
     "costUsd": 9.1260516,
     "generatedAt": "2026-09-26T13:24:47.440Z"
   },
   {
     "date": "2026-09-24",
     "windowDays": 1,
-    "companies": 47,
-    "assessed": 47,
+    "companies": 31,
+    "assessed": 31,
     "costUsd": 5.542603199999999,
     "generatedAt": "2026-09-25T13:20:31.523Z"
   },
   {
     "date": "2026-09-23",
     "windowDays": 1,
-    "companies": 58,
-    "assessed": 58,
+    "companies": 43,
+    "assessed": 43,
     "costUsd": 8.822809199999998,
     "generatedAt": "2026-09-24T13:24:28.746Z"
   },
   {
     "date": "2026-09-22",
     "windowDays": 1,
-    "companies": 63,
-    "assessed": 63,
+    "companies": 53,
+    "assessed": 53,
     "costUsd": 11.944764800000002,
     "generatedAt": "2026-09-23T13:28:16.096Z"
   },
   {
     "date": "2026-09-21",
     "windowDays": 1,
-    "companies": 65,
-    "assessed": 65,
+    "companies": 53,
+    "assessed": 53,
     "costUsd": 26.0434251,
     "generatedAt": "2026-09-23T13:30:22.310Z"
   },
   {
     "date": "2026-09-20",
     "windowDays": 1,
-    "companies": 18,
-    "assessed": 18,
+    "companies": 5,
+    "assessed": 5,
     "costUsd": 1.3329873999999997,
     "generatedAt": "2026-09-21T13:05:20.209Z"
   },
   {
     "date": "2026-09-19",
     "windowDays": 1,
-    "companies": 19,
-    "assessed": 19,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 3.085074600000001,
     "generatedAt": "2026-09-20T04:14:56.337Z"
   },
   {
     "date": "2026-09-18",
     "windowDays": 1,
-    "companies": 72,
-    "assessed": 72,
+    "companies": 49,
+    "assessed": 49,
     "costUsd": 11.709501999999999,
     "generatedAt": "2026-09-20T04:25:53.285Z"
   },
   {
     "date": "2026-09-17",
     "windowDays": 1,
-    "companies": 69,
-    "assessed": 69,
+    "companies": 66,
+    "assessed": 66,
     "costUsd": 21.190820000000002,
     "generatedAt": "2026-09-20T13:08:21.484Z"
   },
   {
     "date": "2026-09-15",
     "windowDays": 1,
-    "companies": 80,
+    "companies": 63,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-16T13:04:17.618Z"
@@ -474,7 +474,7 @@
   {
     "date": "2026-09-14",
     "windowDays": 1,
-    "companies": 67,
+    "companies": 48,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-15T13:04:05.103Z"
@@ -482,7 +482,7 @@
   {
     "date": "2026-09-13",
     "windowDays": 1,
-    "companies": 16,
+    "companies": 6,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-14T13:03:42.382Z"
@@ -490,7 +490,7 @@
   {
     "date": "2026-09-12",
     "windowDays": 1,
-    "companies": 15,
+    "companies": 0,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-13T13:03:22.391Z"
@@ -498,7 +498,7 @@
   {
     "date": "2026-09-11",
     "windowDays": 1,
-    "companies": 69,
+    "companies": 48,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-12T13:06:16.968Z"
@@ -506,7 +506,7 @@
   {
     "date": "2026-09-10",
     "windowDays": 1,
-    "companies": 74,
+    "companies": 54,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-11T13:04:18.085Z"
@@ -514,7 +514,7 @@
   {
     "date": "2026-09-09",
     "windowDays": 1,
-    "companies": 73,
+    "companies": 54,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-10T13:04:07.139Z"
@@ -522,7 +522,7 @@
   {
     "date": "2026-09-08",
     "windowDays": 1,
-    "companies": 75,
+    "companies": 59,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-09T13:05:00.137Z"
@@ -530,7 +530,7 @@
   {
     "date": "2026-09-07",
     "windowDays": 1,
-    "companies": 13,
+    "companies": 9,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-08T13:04:18.383Z"
@@ -538,7 +538,7 @@
   {
     "date": "2026-09-06",
     "windowDays": 1,
-    "companies": 14,
+    "companies": 3,
     "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-07T18:03:57.286Z"
@@ -546,208 +546,208 @@
   {
     "date": "2026-09-05",
     "windowDays": 1,
-    "companies": 21,
-    "assessed": 21,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-09-06T13:03:49.024Z"
   },
   {
     "date": "2026-09-04",
     "windowDays": 1,
-    "companies": 89,
-    "assessed": 89,
+    "companies": 67,
+    "assessed": 67,
     "costUsd": 24.201981699999994,
     "generatedAt": "2026-09-05T13:29:47.540Z"
   },
   {
     "date": "2026-09-03",
     "windowDays": 1,
-    "companies": 55,
-    "assessed": 55,
+    "companies": 38,
+    "assessed": 38,
     "costUsd": 14.534225200000002,
     "generatedAt": "2026-09-04T13:21:03.029Z"
   },
   {
     "date": "2026-09-02",
     "windowDays": 1,
-    "companies": 63,
-    "assessed": 63,
+    "companies": 51,
+    "assessed": 51,
     "costUsd": 18.7083476,
     "generatedAt": "2026-09-03T13:25:36.235Z"
   },
   {
     "date": "2026-09-01",
     "windowDays": 1,
-    "companies": 54,
-    "assessed": 54,
+    "companies": 45,
+    "assessed": 45,
     "costUsd": 14.611661200000006,
     "generatedAt": "2026-09-02T13:19:48.052Z"
   },
   {
     "date": "2026-08-31",
     "windowDays": 1,
-    "companies": 74,
-    "assessed": 74,
+    "companies": 65,
+    "assessed": 65,
     "costUsd": 23.93031975,
     "generatedAt": "2026-09-01T13:29:43.831Z"
   },
   {
     "date": "2026-08-30",
     "windowDays": 1,
-    "companies": 15,
-    "assessed": 15,
+    "companies": 4,
+    "assessed": 4,
     "costUsd": 1.4025372000000003,
     "generatedAt": "2026-08-31T13:05:51.950Z"
   },
   {
     "date": "2026-08-29",
     "windowDays": 1,
-    "companies": 15,
-    "assessed": 15,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0.5998476999999999,
     "generatedAt": "2026-08-30T13:05:22.048Z"
   },
   {
     "date": "2026-08-28",
     "windowDays": 1,
-    "companies": 50,
-    "assessed": 50,
+    "companies": 33,
+    "assessed": 33,
     "costUsd": 13.3650652,
     "generatedAt": "2026-08-29T13:17:48.381Z"
   },
   {
     "date": "2026-08-27",
     "windowDays": 1,
-    "companies": 76,
-    "assessed": 76,
+    "companies": 63,
+    "assessed": 63,
     "costUsd": 23.536109999999994,
     "generatedAt": "2026-08-28T18:07:22.643Z"
   },
   {
     "date": "2026-08-26",
     "windowDays": 1,
-    "companies": 61,
-    "assessed": 61,
+    "companies": 50,
+    "assessed": 50,
     "costUsd": 17.582287300000004,
     "generatedAt": "2026-08-27T13:26:02.140Z"
   },
   {
     "date": "2026-08-25",
     "windowDays": 1,
-    "companies": 66,
-    "assessed": 66,
+    "companies": 50,
+    "assessed": 50,
     "costUsd": 21.384455299999996,
     "generatedAt": "2026-08-26T18:07:48.163Z"
   },
   {
     "date": "2026-08-24",
     "windowDays": 1,
-    "companies": 72,
-    "assessed": 72,
+    "companies": 57,
+    "assessed": 57,
     "costUsd": 21.585506799999997,
     "generatedAt": "2026-08-25T18:05:52.791Z"
   },
   {
     "date": "2026-08-23",
     "windowDays": 1,
-    "companies": 21,
-    "assessed": 21,
+    "companies": 3,
+    "assessed": 3,
     "costUsd": 7.382184700000001,
     "generatedAt": "2026-08-24T13:13:17.536Z"
   },
   {
     "date": "2026-08-22",
     "windowDays": 1,
-    "companies": 24,
-    "assessed": 24,
+    "companies": 0,
+    "assessed": 0,
     "costUsd": 0,
     "generatedAt": "2026-08-23T13:03:19.632Z"
   },
   {
     "date": "2026-08-21",
     "windowDays": 1,
-    "companies": 70,
-    "assessed": 70,
+    "companies": 49,
+    "assessed": 49,
     "costUsd": 18.361269499999995,
     "generatedAt": "2026-08-22T20:55:08.207Z"
   },
   {
     "date": "2026-08-20",
     "windowDays": 1,
-    "companies": 77,
-    "assessed": 77,
+    "companies": 56,
+    "assessed": 56,
     "costUsd": 20.491263999999997,
     "generatedAt": "2026-08-21T18:04:31.921Z"
   },
   {
     "date": "2026-08-19",
     "windowDays": 1,
-    "companies": 64,
-    "assessed": 64,
+    "companies": 51,
+    "assessed": 51,
     "costUsd": 20.135485699999993,
     "generatedAt": "2026-08-20T18:05:40.612Z"
   },
   {
     "date": "2026-08-18",
     "windowDays": 1,
-    "companies": 71,
-    "assessed": 71,
+    "companies": 58,
+    "assessed": 58,
     "costUsd": 22.5439807,
     "generatedAt": "2026-08-19T18:07:07.013Z"
   },
   {
     "date": "2026-08-17",
     "windowDays": 1,
-    "companies": 52,
-    "assessed": 52,
+    "companies": 48,
+    "assessed": 48,
     "costUsd": 15.593936099999999,
     "generatedAt": "2026-08-22T19:54:43.481Z"
   },
   {
     "date": "2026-08-16",
     "windowDays": 1,
-    "companies": 14,
-    "assessed": 14,
+    "companies": 4,
+    "assessed": 4,
     "costUsd": 2.4818554,
     "generatedAt": "2026-08-17T13:07:40.704Z"
   },
   {
     "date": "2026-08-15",
     "windowDays": 1,
-    "companies": 17,
-    "assessed": 17,
+    "companies": 1,
+    "assessed": 1,
     "costUsd": 0.36787980000000003,
     "generatedAt": "2026-08-16T13:05:03.084Z"
   },
   {
     "date": "2026-08-14",
     "windowDays": 1,
-    "companies": 80,
-    "assessed": 80,
+    "companies": 63,
+    "assessed": 63,
     "costUsd": 23.880954799999994,
     "generatedAt": "2026-08-15T18:08:16.453Z"
   },
   {
     "date": "2026-08-13",
     "windowDays": 1,
-    "companies": 71,
-    "assessed": 71,
+    "companies": 2,
+    "assessed": 2,
     "costUsd": 24.025991,
     "generatedAt": "2026-08-14T18:04:50.664Z"
   },
   {
     "date": "2026-08-12",
     "windowDays": 1,
-    "companies": 68,
-    "assessed": 68,
+    "companies": 61,
+    "assessed": 61,
     "costUsd": 2.379647,
     "generatedAt": "2026-08-14T18:07:02.184Z"
   },
   {
     "date": "2026-08-11",
     "windowDays": 1,
-    "companies": 62,
-    "assessed": 62,
+    "companies": 60,
+    "assessed": 60,
     "costUsd": 17.764161799999997,
     "generatedAt": "2026-08-14T04:21:39.497Z"
   }

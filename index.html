@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-t1L9+jQeQAu3g92RlnmUsj3j2hQPYq0K2rejRQmzdBA='; style-src 'unsafe-inline'; img-src https: data:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h8c/S8Ty9Nrb3PRZOURmOb/WjGDov0YZR8StRuNAS5o='; style-src 'unsafe-inline'; img-src https: data:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- The repo is public, but a list of who someone is tracking does not need to
      be search-indexed. -->
 <meta name="robots" content="noindex, nofollow">
@@ -597,8 +597,10 @@ export const labelKey = (runId, companyId) => runId + '/' + companyId;
  *
  * A company can be filed again or sit in a news feed for a week, so it used to
  * appear in issue after issue and ask for the same verdict each time. Ingest
- * now keeps a company to one issue, but every issue written before that still
- * carries the repeats, so the reader is not asked twice for them either.
+ * keeps a company to one issue now and the archive was rewritten to match, so
+ * this is the backstop for the repeat ingest cannot see: a card graded while
+ * still unresearched does not count as researched, so that company may appear
+ * again — and must not be asked twice.
  *
  * Only *other* issues count: a grade given here must not make the card vanish
  * under the hand that gave it.
@@ -1792,6 +1794,11 @@ async function main() {
     $('sub').textContent = 'No runs yet. Run: pnpm sf run';
     return;
   }
+  // A company belongs to one issue, so an issue whose every company was already
+  // covered earlier is now empty. There is nothing to read in it, so it is not
+  // offered — it stays in data/index.json, which is the record of what was spent.
+  const readable = INDEX.filter((e) => e.companies > 0);
+  if (readable.length) INDEX = readable;
 
   const wanted = new URLSearchParams(location.search).get('run');
   const entry = INDEX.find((e) => e.date === wanted) ?? INDEX[0];

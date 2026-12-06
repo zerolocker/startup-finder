@@ -31,7 +31,12 @@ printf '%s' "$cmd" \
   | grep -Eq '(^|[;&|(]|[[:space:]])git([[:space:]]+-[^[:space:]]+([[:space:]]+[^[:space:]-][^[:space:]]*)?)*[[:space:]]+(commit|push)([[:space:]]|$)' \
   || exit 0
 
-branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || exit 0
+# The branch that matters is the one the command would commit to: the session's
+# working directory, not wherever this hook happens to run. In a git worktree
+# those differ — the project root sits on `main` while the worktree is on a
+# branch — so reading the hook's own HEAD refused every commit made from one.
+cwd=$(printf '%s' "$payload" | jq -r '.cwd // ""' 2>/dev/null)
+branch=$(git -C "${cwd:-.}" rev-parse --abbrev-ref HEAD 2>/dev/null) || exit 0
 [ "$branch" = "main" ] || exit 0
 
 # Deny, and tell the agent exactly how to proceed.

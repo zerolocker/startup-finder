@@ -201,8 +201,10 @@ export const labelKey = (runId, companyId) => runId + '/' + companyId;
  *
  * A company can be filed again or sit in a news feed for a week, so it used to
  * appear in issue after issue and ask for the same verdict each time. Ingest
- * now keeps a company to one issue, but every issue written before that still
- * carries the repeats, so the reader is not asked twice for them either.
+ * keeps a company to one issue now and the archive was rewritten to match, so
+ * this is the backstop for the repeat ingest cannot see: a card graded while
+ * still unresearched does not count as researched, so that company may appear
+ * again — and must not be asked twice.
  *
  * Only *other* issues count: a grade given here must not make the card vanish
  * under the hand that gave it.
