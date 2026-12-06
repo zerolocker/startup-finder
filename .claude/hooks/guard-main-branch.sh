@@ -19,10 +19,13 @@ payload=$(cat)
 cmd=$(printf '%s' "$payload" | jq -r '.tool_input.command // ""' 2>/dev/null) || exit 0
 [ -n "$cmd" ] || exit 0
 
-# Explicit opt-out, visible in the command itself.
-case "$cmd" in
-  *SF_ALLOW_MAIN_COMMIT=1*) exit 0 ;;
-esac
+# Explicit opt-out, visible in the command itself. Only where a variable
+# assignment can actually sit — the start of the command, or after a separator.
+# Matched anywhere, it also fired on the token appearing inside a heredoc, so
+# any commit whose *message* mentioned the opt-out bypassed this guard.
+printf '%s' "$cmd" \
+  | grep -Eq '(^|[;&|(][[:space:]]*)SF_ALLOW_MAIN_COMMIT=1[[:space:]]' \
+  && exit 0
 
 # Match `git commit` / `git push` as an actual subcommand — including after a
 # pipe, a `&&`, or global flags like `git -C dir push`. Avoids firing on
