@@ -121,7 +121,7 @@ rarely fixes a taste problem.
 **5. Don't gate.** Every company a run finds gets researched and scored, and every
 one is rendered. Exactly two things may drop a company, both at ingest: the fund
 filter, and the cross-issue dedupe (`src/pipeline/dedupe.ts` — a company an earlier
-issue already researched does not come back; it was 28.5% of every assessment ever
+issue already researched does not come back; it was 27.8% of every assessment ever
 made). If you are about to add a stage that keeps "the top N", that is the design
 this app was rewritten to get rid of — see the note in ARCHITECTURE.md on why.
 

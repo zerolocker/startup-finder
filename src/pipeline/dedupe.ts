@@ -6,10 +6,11 @@
  * used to notice: each issue was built from scratch, so a repeat was researched
  * again and asked to be graded again.
  *
- * Measured over the 94 issues on disk when this was written: 1,086 of 3,809
- * assessments — 28.5% — were of a company an earlier issue had already
+ * Measured over the 94 issues on disk when this was written: 1,134 of 4,077
+ * assessments — 27.8% — were of a company an earlier issue had already
  * researched. At ~$0.25-0.30-equivalent each that is roughly $300 of plan usage
- * spent to show the reader a company they had already judged.
+ * spent to show the reader a company they had already judged. The run of
+ * 2026-12-01..04 alone spent 48 of its 268 assessments that way.
  *
  * The shards are the record of what has been seen, so there is no new state to
  * keep in step: an id carrying an assessment in any *other* issue has been

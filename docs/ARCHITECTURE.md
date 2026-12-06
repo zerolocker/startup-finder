@@ -119,8 +119,8 @@ everything ever seen.
    deserved burying.
 10. **One company, one issue.** A company an earlier issue already researched does
    not come back. A second filing, an amendment, or a headline that lingers in a
-   feed used to produce a fresh copy every day: 1,086 of the first 3,809
-   assessments — 28.5% — re-researched a company an earlier issue already had,
+   feed used to produce a fresh copy every day: 1,134 of the first 4,077
+   assessments — 27.8% — re-researched a company an earlier issue already had,
    and asked the reader to grade it again.
 
    `src/pipeline/dedupe.ts` reads the shards for this, so there is no cumulative
@@ -135,8 +135,8 @@ everything ever seen.
    this stage and because a catch-up run assesses the newest day first.
 
    The 94 issues written before this were rewritten once to match, collapsing
-   1,321 repeats (1,086 of them assessed) so that 3,395 companies hold 3,395
-   rows. Which copy survived was decided by what would otherwise be lost: the
+   1,321 repeats (1,134 of them assessed) so that 3,395 companies hold 3,395
+   rows, and 2,943 dossiers cover the same 2,943 companies as before. Which copy survived was decided by what would otherwise be lost: the
    copy the reader **graded**, else the earliest copy carrying an **assessment**,
    else the earliest copy. Earliest-wins would have orphaned 13 of the 41 grades
    on disk, which were given to a later copy. `test/archive.test.ts` pins the
