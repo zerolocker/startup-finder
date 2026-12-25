@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-24",
+    "windowDays": 1,
+    "companies": 0,
+    "assessed": 0,
+    "costUsd": 0,
+    "generatedAt": "2026-12-25T14:13:51.912Z"
+  },
+  {
     "date": "2026-12-23",
     "windowDays": 1,
     "companies": 60,
