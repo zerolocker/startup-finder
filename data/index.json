@@ -1,11 +1,19 @@
 [
   {
+    "date": "2026-12-26",
+    "windowDays": 1,
+    "companies": 0,
+    "assessed": 0,
+    "costUsd": 0,
+    "generatedAt": "2026-12-27T14:13:59.406Z"
+  },
+  {
     "date": "2026-12-25",
     "windowDays": 1,
     "companies": 0,
     "assessed": 0,
     "costUsd": 0,
-    "generatedAt": "2026-12-26T14:13:59.420Z"
+    "generatedAt": "2026-12-27T14:14:01.169Z"
   },
   {
     "date": "2026-12-24",
@@ -13,7 +21,7 @@
     "companies": 0,
     "assessed": 0,
     "costUsd": 0,
-    "generatedAt": "2026-12-26T14:14:01.196Z"
+    "generatedAt": "2026-12-27T14:14:02.920Z"
   },
   {
     "date": "2026-12-23",
